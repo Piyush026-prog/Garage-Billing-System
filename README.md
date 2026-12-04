@@ -1,41 +1,102 @@
 # Garage Billing System
 
-A console-based Java + JDBC + MySQL garage billing application.
+A console-based Garage Billing System developed using Java, JDBC and MySQL.
+
+This project helps garage operators manage customers, vehicles, available services and billing operations through a menu-driven console application.
 
 ## Features
-- Add a customer and their vehicle
-- List customers, vehicles and available services
-- Generate an invoice with multiple services and quantities
-- Save invoice line-item prices at the time of billing
-- Display invoice history and totals
-- Use JDBC prepared statements and transactions
 
-## Requirements
-- JDK 8 or later
-- MySQL 8.x (or a compatible MySQL server)
-- MySQL Connector/J added to the IntelliJ project dependencies
+- Add customers with their vehicle details
+- View registered customers and vehicles
+- Display available garage services
+- Select multiple services for a vehicle
+- Specify service quantities
+- Preview invoice and calculate the total bill
+- Confirm and save invoices in MySQL
+- View previously generated invoices
 
-## Database setup
-1. Back up any existing database named `garage`.
-2. Open `database.sql` in MySQL Workbench.
-3. Read the warning at the top. This script drops and recreates `garage`.
-4. Execute the script.
+## Technologies Used
 
-## IntelliJ setup
-1. Open the `GarageBillingSystem` folder in IntelliJ IDEA.
-2. Make sure `src` is marked as the Sources Root if IntelliJ does not detect it.
-3. Add MySQL Connector/J to Project Structure > Modules > Dependencies (or add it as a library).
-4. Set database environment variables in Run > Edit Configurations > Environment variables:
-   - `GARAGE_DB_URL=jdbc:mysql://localhost:3306/garage`
-   - `GARAGE_DB_USER=root`
-   - `GARAGE_DB_PASSWORD=your_actual_mysql_password`
-5. Run `App.java`.
+- Java
+- JDBC (Java Database Connectivity)
+- MySQL
+- MySQL Connector/J
+- IntelliJ IDEA
 
-If your MySQL root account has no password, leave `GARAGE_DB_PASSWORD` empty.
+## Project Structure
 
-## Important design notes
-- `invoices` stores the invoice header.
-- `invoice_details` stores one row per service on an invoice.
-- `unit_price` is copied into `invoice_details` when the invoice is created, so later service-price changes do not alter old invoices.
-- Money is represented with `DECIMAL` in MySQL and `BigDecimal` in Java.
-- The database script is for a fresh start and will delete an existing `garage` database if executed.
+```text
+GarageBillingSystem/
+├── src/
+│   ├── config/
+│   │   └── DbConfig.java
+│   ├── entity/
+│   │   ├── Customer.java
+│   │   ├── Vehicle.java
+│   │   ├── Service.java
+│   │   ├── Invoice.java
+│   │   └── InvoiceDetail.java
+│   ├── services/
+│   │   ├── CustomerServices.java
+│   │   ├── VehicleService.java
+│   │   ├── ServiceCatalogService.java
+│   │   ├── InvoiceService.java
+│   │   └── BillingService.java
+│   └── App.java
+├── database.sql
+└── README.md
+```
+
+## Database Design
+
+The application uses five MySQL tables:
+
+1. `customers`
+2. `vehicles`
+3. `services`
+4. `invoices`
+5. `invoice_details`
+
+The invoice and invoice-details relationship allows one invoice to contain multiple services.
+
+## Setup Instructions
+
+1. Clone the repository.
+2. Create the MySQL database using `database.sql`.
+3. Add MySQL Connector/J to your Java project.
+4. Configure the database environment variables:
+
+```text
+GARAGE_DB_URL=jdbc:mysql://localhost:3306/garage
+GARAGE_DB_USER=root
+GARAGE_DB_PASSWORD=your_mysql_password
+```
+
+5. Run `App.java` from IntelliJ IDEA.
+
+## Concepts Practiced
+
+- Object-Oriented Programming
+- Classes and Objects
+- Encapsulation
+- Collections and Maps
+- JDBC connectivity
+- PreparedStatement
+- SQL queries and foreign keys
+- Database transactions
+- Exception handling
+- BigDecimal for monetary calculations
+
+## Future Improvements
+
+- Customer-wise invoice history
+- Search customers by phone number
+- Update and delete customer records
+- Generate printable PDF invoices
+- Add a graphical user interface
+
+## Author
+
+Piyush Paswan
+
+Java Backend Development Learner
